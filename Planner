@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Homework & Grade Tracker</title>
+  <style>
+    :root{--bg:#f4f7fb;--card:#fff;--muted:#65737e;--accent:#2563eb}
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{margin:0;background:var(--bg);color:#0f172a}
+    .app{display:flex;gap:20px;padding:18px;min-height:100vh}
+    .sidebar{width:260px}
+    .brand{font-weight:700;font-size:18px;margin-bottom:12px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(12,18,28,0.06)}
+    .classes{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .class-row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px;border-radius:8px}
+    .class-name{font-weight:600}
+    .main{flex:1;display:flex;flex-direction:column;gap:14px}
+    .top{display:flex;gap:12px}
+    .search{flex:1;padding:10px;border-radius:10px;border:1px solid #e6eef8}
+    .btn{background:var(--accent);color:#fff;padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+    .assign-list{display:flex;flex-direction:column;gap:10px}
+    .assign-item{display:flex;justify-content:space-between;gap:12px;padding:10px;border-radius:8px;border:1px solid #eef3fb}
+    .meta{font-size:12px;color:var(--muted)}
+    .due-soon{border-left:4px solid #f59e0b}
+    .due-today{border-left:4px solid #ef4444}
+    .done{opacity:0.6;text-decoration:line-through}
+    .small{font-size:12px}
+    .summary{display:flex;flex-direction:column;gap:8px}
+    .summary-row{display:flex;justify-content:space-between;align-items:center}
+    .muted{color:var(--muted)}
+    .form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+    input, textarea, select{padding:8px;border-radius:8px;border:1px solid #e6eef8}
+    textarea{min-height:80px}
+    .list-empty{padding:18px;text-align:center;color:var(--muted)}
+    footer{padding:12px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:900px){.app{flex-direction:column}.sidebar{width:100%}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="card">
+        <div class="brand">Homework & Grade Tracker</div>
+        <div class="muted small">Manage up to 8 classes. Data saved locally in your browser.</div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button id="add-class-btn" class="btn" style="flex:1">+ Add Class</button>
+          <button id="import-btn" title="Import JSON" style="padding:8px;border-radius:8px">⬆️</button>
+          <button id="export-btn" title="Export JSON" style="padding:8px;border-radius:8px">⬇️</button>
+        </div>
+        <div class="classes" id="classes-list" style="margin-top:12px"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="small muted">Quick view</div>
+        <div id="counts" style="margin-top:8px"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="top">
+        <input id="search" class="search" placeholder="Search assignments or class..." />
+        <button id="add-assignment-btn" class="btn">+ Assignment</button>
+      </div>
+
+      <div class="grid">
+        <section>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong>Today's tasks</strong><div class="muted small">What you should do today</div></div>
+              <div id="today-count" class="muted small"></div>
+            </div>
+            <div id="today-list" style="margin-top:10px" class="assign-list"></div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <div><strong>Upcoming (next 7 days)</strong><div class="muted small">Due soon</div></div>
+            <div id="upcoming-list" style="margin-top:10px" class="assign-list"></div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <div><strong>All assignments</strong><div class="muted small">Sorted by due date</div></div>
+            <div id="all-list" style="margin-top:10px" class="assign-list"></div>
+          </div>
+        </section>
+
+        <aside>
+          <div class="card summary">
+            <div><strong>Grades & Summary</strong></div>
+            <div id="grade-summary"></div>
+            <hr />
+            <div class="small muted">Tip: enter points for completed assignments so class averages calculate automatically.</div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <div><strong>Filters</strong></div>
+            <div style="margin-top:8px"><select id="filter-class"><option value="all">All classes</option></select></div>
+            <div style="margin-top:8px"><select id="filter-status"><option value="all">All statuses</option><option value="not">Not started</option><option value="in">In progress</option><option value="done">Done</option></select></div>
+          </div>
